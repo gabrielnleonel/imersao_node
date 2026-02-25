@@ -1,13 +1,25 @@
-import fastify from 'fastify';
+import fastify from 'fastify'
+import { Pool } from 'pg'
 
-const servidor = fastify();
+const sql = new Pool({
+    user: "postgres",
+    password: "senai",
+    host: "localhost",
+    port: 5432,
+    database: 'receitas'
+})
 
-servidor.get('/usuarios', () => {
-    return 'ola mundo!'
+const servidor = fastify()
+
+servidor.get('/usuarios', async () => {
+    const resultado = await sql.query('select * from usuarios')
+    return resultado.rows
 })
 
 servidor.post('/usuarios', (request, reply) => {
-    return 'ola mundo!'
+    const body = request.body;
+    usuarios.push(body)
+    return 'usuário cadastrado'
 })
 
 servidor.listen({
